@@ -10,7 +10,7 @@ import avatarBudi from '../assets/figma/avatar-budi.png'
 import avatarRina from '../assets/figma/avatar-rina.png'
 import avatarAndi from '../assets/figma/avatar-andi.png'
 
-const STORAGE_KEY = 'dinoyo_site_store_v2'
+const STORAGE_KEY = 'dinoyo_site_store_v3'
 
 const defaultState = {
   isAdminLoggedIn: false,
@@ -24,7 +24,7 @@ const defaultState = {
       shortMeta: 'Kambing guling utuh · side dish lengkap',
       description:
         'Paket lengkap untuk acara besar dengan pilihan menu utama, side dish, dan layanan masak langsung.',
-      priceText: 'Hubungi untuk penawaran',
+      priceText: 'Rp 8.500.000',
       priceOrder: 3,
       size: 'Besar',
       portions: '80–120 porsi',
@@ -62,7 +62,7 @@ const defaultState = {
       shortMeta: 'Contoh paket · rincian belum dikonfirmasi',
       description:
         'Paket ringkas untuk gathering kecil hingga perayaan keluarga dengan porsi yang lebih fleksibel.',
-      priceText: 'Hubungi untuk penawaran',
+      priceText: 'Rp 3.500.000',
       priceOrder: 1,
       size: 'Kecil',
       portions: '30–50 porsi',
@@ -100,7 +100,7 @@ const defaultState = {
       shortMeta: 'Acara perusahaan · layanan terstruktur',
       description:
         'Paket khusus untuk acara perusahaan, workshop, dan gathering tim dengan layanan yang lebih terstruktur.',
-      priceText: 'Hubungi untuk penawaran',
+      priceText: 'Rp 5.500.000',
       priceOrder: 2,
       size: 'Sedang',
       portions: '50–80 porsi',
@@ -137,7 +137,7 @@ const defaultState = {
       linkedSlug: 'paket-premium',
       name: 'Paket Premium',
       subtitle: 'Kambing guling utuh · side dish lengkap',
-      priceText: 'Hubungi untuk penawaran',
+      priceText: 'Rp 8.500.000',
       visible: true,
     },
     {
@@ -145,7 +145,7 @@ const defaultState = {
       linkedSlug: 'paket-keluarga',
       name: 'Paket Acara Keluarga',
       subtitle: 'Contoh paket · rincian belum dikonfirmasi',
-      priceText: 'Belum diisi',
+      priceText: 'Rp 3.500.000',
       visible: false,
     },
     {
@@ -153,7 +153,7 @@ const defaultState = {
       linkedSlug: 'paket-corporate',
       name: 'Promo Acara Spesial',
       subtitle: 'Contoh promo · periode belum diisi',
-      priceText: 'Belum diisi',
+      priceText: 'Rp 5.500.000',
       visible: false,
     },
   ],
@@ -344,6 +344,15 @@ watch(
   },
   { deep: true }
 )
+
+export function parsePrice(text) {
+  const digits = String(text || '').replace(/[^\d]/g, '')
+  return digits ? Number(digits) : 0
+}
+
+export function formatRupiah(value) {
+  return 'Rp ' + Number(value || 0).toLocaleString('id-ID')
+}
 
 function buildInitials(name) {
   const words = (name || '').trim().split(/\s+/).filter(Boolean)

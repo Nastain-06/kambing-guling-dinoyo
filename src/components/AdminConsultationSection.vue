@@ -79,6 +79,7 @@ function formatDate(iso) {
               <template v-if="msg.whatsapp"> · WA: {{ msg.whatsapp }}</template>
               <template v-if="msg.tanggal"> · Tanggal acara: {{ msg.tanggal }}</template>
               <template v-if="msg.estimasiTamu"> · Tamu: {{ msg.estimasiTamu }}</template>
+              <template v-if="msg.paket"> · Paket: {{ msg.jumlahPaket }} × {{ msg.paket }} ({{ msg.totalEstimasi }})</template>
             </p>
           </div>
 

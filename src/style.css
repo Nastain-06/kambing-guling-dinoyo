@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-brand: "Boldonse", "Inter", sans-serif;
+  --font-serif: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-brand: "Boldonse", "Poppins", sans-serif;
   --font-mono: "Roboto Mono", monospace;
 
   --color-espresso: #3e2723;
@@ -32,6 +32,7 @@
 
   h1, h2, h3, .font-heading {
     font-family: var(--font-serif);
+    letter-spacing: -0.01em;
   }
 }
 

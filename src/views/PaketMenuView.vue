@@ -136,7 +136,7 @@ function scrollToPackages() {
     </section>
 
     <!-- Menu Pelengkap Section -->
-    <section class="w-full bg-[#f7f7f7]">
+    <section class="w-full bg-[#fff7e8]">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] py-14 sm:py-16 lg:py-[72px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-6 w-full">
           <div class="w-full aspect-[16/11] rounded-[24px] overflow-hidden shadow-md bg-[#1f1310]">

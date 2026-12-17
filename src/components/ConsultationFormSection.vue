@@ -1,9 +1,12 @@
 <script setup>
-import { reactive, ref } from 'vue'
-import { useSiteStore } from '../composables/useSiteStore'
+import { reactive, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { useSiteStore, parsePrice, formatRupiah } from '../composables/useSiteStore'
 import ConsultationSuccessModal from './ConsultationSuccessModal.vue'
+import OrderEstimate from './OrderEstimate.vue'
 
-const { submitConsultation } = useSiteStore()
+const route = useRoute()
+const { submitConsultation, getPackageBySlug } = useSiteStore()
 
 const form = reactive({
   nama: '',
@@ -11,7 +14,29 @@ const form = reactive({
   tanggal: '',
   estimasiTamu: '',
   pesan: '',
+  paket: '',
+  jumlahPaket: 1,
 })
+
+watch(
+  () => route.query.paket,
+  (val) => {
+    if (typeof val === 'string' && val) form.paket = val
+  },
+  { immediate: true }
+)
+
+function buildOrderInfo() {
+  if (!form.paket) return {}
+  const pkg = getPackageBySlug(form.paket)
+  const unit = parsePrice(pkg.priceText)
+  return {
+    paket: pkg.name,
+    jumlahPaket: form.jumlahPaket,
+    hargaPaket: pkg.priceText,
+    totalEstimasi: unit ? formatRupiah(unit * form.jumlahPaket) : 'Hubungi untuk penawaran',
+  }
+}
 
 const errorMsg = ref('')
 const showSuccessModal = ref(false)
@@ -31,6 +56,7 @@ function handleSubmit() {
     tanggal: form.tanggal,
     estimasiTamu: form.estimasiTamu.trim(),
     pesan: form.pesan.trim(),
+    ...buildOrderInfo(),
     source: 'Form Konsultasi Section',
   })
 
@@ -40,6 +66,8 @@ function handleSubmit() {
   form.tanggal = ''
   form.estimasiTamu = ''
   form.pesan = ''
+  form.paket = ''
+  form.jumlahPaket = 1
 }
 </script>
 
@@ -146,6 +174,12 @@ function handleSubmit() {
               />
             </div>
           </div>
+
+          <OrderEstimate
+            v-model:slug="form.paket"
+            v-model:qty="form.jumlahPaket"
+            id-prefix="sec"
+          />
 
           <div class="flex flex-col gap-1.5">
             <label for="sec-pesan" class="text-[13px] font-semibold text-[#3e2723]">

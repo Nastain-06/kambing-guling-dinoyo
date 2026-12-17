@@ -27,7 +27,7 @@ function handleWhatsApp() {
 </script>
 
 <template>
-  <footer class="w-full bg-[#3e2723] text-white">
+  <footer class="w-full bg-[#3e2723] text-white border-t-4 border-[#d4a843]">
     <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] pt-12 sm:pt-14 pb-8 flex flex-col gap-10">
       <!-- Top Grid -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
@@ -57,7 +57,7 @@ function handleWhatsApp() {
               v-for="link in navLinks"
               :key="link.to"
               :to="link.to"
-              class="text-[14px] sm:text-[15px] font-medium text-white/80 hover:text-[#25d366] transition-colors w-fit"
+              class="text-[14px] sm:text-[15px] font-medium text-white/80 hover:text-[#f5d58a] transition-colors w-fit"
             >
               {{ link.label }}
             </RouterLink>
@@ -76,9 +76,9 @@ function handleWhatsApp() {
           </div>
           <RouterLink
             to="/admin/login"
-            class="mt-2 text-[13px] text-[#dbccc5] hover:text-white underline underline-offset-4 w-fit"
+            class="mt-2 text-[12px] text-white/45 hover:text-white/80 w-fit"
           >
-            Masuk Panel Admin →
+            Admin
           </RouterLink>
         </div>
       </div>

@@ -1,19 +1,46 @@
 <script setup>
-import { reactive, ref } from 'vue'
-import { useSiteStore } from '../composables/useSiteStore'
+import { reactive, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { useSiteStore, parsePrice, formatRupiah } from '../composables/useSiteStore'
 import HeroSection from '../components/HeroSection.vue'
+import OrderEstimate from '../components/OrderEstimate.vue'
 import ConsultationSuccessModal from '../components/ConsultationSuccessModal.vue'
 import imgHero from '../assets/figma/kambing-guling-hero.png'
 import iconCheck from '../assets/figma/icon-check.svg'
 
-const { submitConsultation } = useSiteStore()
+const route = useRoute()
+const { submitConsultation, getPackageBySlug } = useSiteStore()
 
 const form = reactive({
   nama: '',
   email: '',
   whatsapp: '',
   pesan: '',
+  paket: '',
+  jumlahPaket: 1,
 })
+
+watch(
+  () => [route.query.paket, route.query.jumlah],
+  ([paket, jumlah]) => {
+    if (typeof paket === 'string' && paket) form.paket = paket
+    const n = Number(jumlah)
+    if (Number.isInteger(n) && n >= 1 && n <= 20) form.jumlahPaket = n
+  },
+  { immediate: true }
+)
+
+function buildOrderInfo() {
+  if (!form.paket) return {}
+  const pkg = getPackageBySlug(form.paket)
+  const unit = parsePrice(pkg.priceText)
+  return {
+    paket: pkg.name,
+    jumlahPaket: form.jumlahPaket,
+    hargaPaket: pkg.priceText,
+    totalEstimasi: unit ? formatRupiah(unit * form.jumlahPaket) : 'Hubungi untuk penawaran',
+  }
+}
 
 const errorMsg = ref('')
 const showSuccessModal = ref(false)
@@ -80,6 +107,7 @@ function handleSubmit() {
     email: form.email.trim(),
     whatsapp: form.whatsapp.trim(),
     pesan: form.pesan.trim(),
+    ...buildOrderInfo(),
     source: 'Halaman Kontak',
   })
 
@@ -88,6 +116,8 @@ function handleSubmit() {
   form.email = ''
   form.whatsapp = ''
   form.pesan = ''
+  form.paket = ''
+  form.jumlahPaket = 1
 }
 </script>
 
@@ -108,7 +138,7 @@ function handleSubmit() {
     />
 
     <!-- Kirim Pesan & Proses Konsultasi -->
-    <section id="form-konsultasi" class="w-full bg-[#f7f7f7] border-t border-[#eae3d9]/60">
+    <section id="form-konsultasi" class="w-full bg-[#fff7e8] border-t border-[#eae3d9]/60">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] py-14 sm:py-16 lg:py-[72px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- Left Column: Kirim Pesan + Form + Panduan -->
         <div class="lg:col-span-6 flex flex-col gap-6">
@@ -169,6 +199,12 @@ function handleSubmit() {
                   class="w-full bg-[#f7f7f7] border border-[#eae3d9] focus:border-[#25d366] focus:bg-white focus:outline-none rounded-[12px] px-4 py-3 text-[14px] text-[#333333]"
                 />
               </div>
+
+              <OrderEstimate
+                v-model:slug="form.paket"
+                v-model:qty="form.jumlahPaket"
+                id-prefix="kontak"
+              />
 
               <div class="flex flex-col gap-1.5">
                 <label for="kontak-pesan" class="text-[13px] font-semibold text-[#3e2723]">

@@ -4,11 +4,10 @@ import { useRoute, useRouter } from 'vue-router'
 import { useSiteStore } from '../composables/useSiteStore'
 import logoDinoyo from '../assets/figma/logo-dinoyo.png'
 import iconWhatsapp from '../assets/figma/icon-whatsapp.png'
-import iconLock from '../assets/figma/icon-lock.svg'
 
 const route = useRoute()
 const router = useRouter()
-const { state, buildWhatsAppUrl } = useSiteStore()
+const { buildWhatsAppUrl } = useSiteStore()
 
 const mobileMenuOpen = ref(false)
 
@@ -49,7 +48,7 @@ watch(
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-[#eae3d9]">
+  <header class="sticky top-0 z-40 w-full bg-[#fffaf0]/95 backdrop-blur border-b-2 border-[#d4a843]/40">
     <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] py-3 sm:py-4 lg:py-5 flex items-center justify-between gap-4">
       <!-- Brand -->
       <RouterLink to="/" class="flex items-center gap-3 sm:gap-4 shrink-0 group">
@@ -77,8 +76,8 @@ watch(
             class="text-[15px] font-medium leading-[1.5] transition-colors whitespace-nowrap"
             :class="
               isActive(item.to)
-                ? 'text-[#25d366] font-semibold'
-                : 'text-[#333333] hover:text-[#25d366]'
+                ? 'text-[#a05a2c] font-semibold underline decoration-[#d4a843] decoration-2 underline-offset-8'
+                : 'text-[#333333] hover:text-[#a05a2c]'
             "
           >
             {{ item.label }}
@@ -99,13 +98,6 @@ watch(
             <span>{{ ctaLabel }}</span>
           </button>
 
-          <RouterLink
-            :to="state.isAdminLoggedIn ? '/admin' : '/admin/login'"
-            class="bg-[#fff7e8] hover:bg-[#f2e6d8] border border-[#eae3d9] text-[#3e2723] text-[13px] xl:text-[14px] font-medium px-3.5 py-2.5 xl:py-3 rounded-[12px] flex items-center gap-2 transition-colors whitespace-nowrap"
-          >
-            <img :src="iconLock" alt="" class="w-4 h-4 shrink-0" />
-            <span>{{ state.isAdminLoggedIn ? 'Panel Admin' : 'Login Admin' }}</span>
-          </RouterLink>
         </div>
       </div>
 
@@ -160,7 +152,7 @@ watch(
           class="px-3.5 py-2.5 rounded-[10px] text-[15px] font-medium transition-colors"
           :class="
             isActive(item.to)
-              ? 'bg-[#eaf9ef] text-[#167841] font-semibold'
+              ? 'bg-[#fff7e8] text-[#a05a2c] font-semibold'
               : 'text-[#333333] hover:bg-[#f7f7f7]'
           "
         >
@@ -177,13 +169,6 @@ watch(
           <img :src="iconWhatsapp" alt="" class="w-4 h-4 rounded-full object-cover" />
           <span>Konsultasi via WhatsApp</span>
         </button>
-        <RouterLink
-          :to="state.isAdminLoggedIn ? '/admin' : '/admin/login'"
-          class="flex-1 bg-[#fff7e8] border border-[#eae3d9] text-[#3e2723] text-[14px] font-medium px-4 py-3 rounded-[12px] flex items-center justify-center gap-2"
-        >
-          <img :src="iconLock" alt="" class="w-4 h-4" />
-          <span>{{ state.isAdminLoggedIn ? 'Panel Admin' : 'Login Admin' }}</span>
-        </RouterLink>
       </div>
     </div>
   </header>

@@ -63,10 +63,10 @@ const workflowSteps = [
     />
 
     <!-- Visi & Tujuan Layanan -->
-    <section class="w-full bg-[#f7f7f7]">
+    <section class="w-full bg-[#fff7e8]">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] py-14 sm:py-16 lg:py-[72px] flex flex-col gap-8">
         <div class="flex flex-col gap-2.5">
-          <span class="text-[12px] font-bold uppercase tracking-wider text-[#25d366]">
+          <span class="text-[12px] font-bold uppercase tracking-wider text-[#a05a2c]">
             VISI &amp; TUJUAN LAYANAN
           </span>
           <h2 class="font-heading font-bold text-[#3e2723] text-[30px] sm:text-[38px] leading-[1.15]">
@@ -126,7 +126,7 @@ const workflowSteps = [
     </section>
 
     <!-- Untuk Acara Anda (Steps) -->
-    <section class="w-full bg-[#f7f7f7]">
+    <section class="w-full bg-[#fff7e8]">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] py-14 sm:py-16 lg:py-[72px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div class="lg:col-span-6 flex flex-col items-start gap-4">
           <span class="bg-[#fff7e8] text-[#3e2723] text-[12px] font-semibold uppercase tracking-wide px-3.5 py-1.5 rounded-full">

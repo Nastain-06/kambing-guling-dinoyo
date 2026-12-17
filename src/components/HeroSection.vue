@@ -54,11 +54,13 @@ function openWhatsApp() {
 </script>
 
 <template>
-  <section class="w-full bg-white">
-    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] py-10 sm:py-14 lg:py-[72px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+  <section class="relative w-full overflow-hidden bg-gradient-to-br from-[#fff7e8] via-[#fbead0] to-[#f3d9b1]">
+    <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-[380px] h-[380px] rounded-full bg-[#d4a843]/25 blur-3xl" />
+    <div aria-hidden="true" class="pointer-events-none absolute -bottom-32 -left-24 w-[320px] h-[320px] rounded-full bg-[#a05a2c]/15 blur-3xl" />
+    <div class="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] py-10 sm:py-14 lg:py-[72px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <!-- Copy Column -->
       <div class="lg:col-span-6 flex flex-col items-start gap-5 sm:gap-6">
-        <span class="bg-[#fff7e8] text-[#3e2723] text-[12px] sm:text-[13px] font-semibold tracking-wide px-3.5 py-2 rounded-full">
+        <span class="bg-[#3e2723] text-[#f5d58a] text-[12px] sm:text-[13px] font-semibold tracking-wide px-3.5 py-2 rounded-full">
           {{ eyebrow }}
         </span>
 
@@ -75,7 +77,7 @@ function openWhatsApp() {
           <span
             v-for="chip in chips"
             :key="chip"
-            class="bg-[#f7f7f7] text-[#3e2723] text-[13px] font-semibold px-3 py-2 rounded-full"
+            class="bg-white/80 border border-[#e8cf9f] text-[#3e2723] text-[13px] font-semibold px-3 py-2 rounded-full"
           >
             {{ chip }}
           </span>
@@ -107,7 +109,7 @@ function openWhatsApp() {
           <span
             v-for="chip in chips"
             :key="chip"
-            class="bg-[#f7f7f7] text-[#3e2723] text-[13px] font-semibold px-3 py-2 rounded-full"
+            class="bg-white/80 border border-[#e8cf9f] text-[#3e2723] text-[13px] font-semibold px-3 py-2 rounded-full"
           >
             {{ chip }}
           </span>
@@ -116,7 +118,7 @@ function openWhatsApp() {
 
       <!-- Visual Column -->
       <div class="lg:col-span-6 w-full">
-        <div class="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[6/5] rounded-[24px] overflow-hidden shadow-md bg-[#1f1310]">
+        <div class="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[6/5] rounded-[24px] overflow-hidden shadow-[0_20px_50px_rgba(62,39,35,0.25)] ring-4 ring-white/70 bg-[#1f1310]">
           <img
             :src="image"
             :alt="imageAlt"

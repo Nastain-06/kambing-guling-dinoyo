@@ -27,7 +27,7 @@ const filteredGallery = computed(() => {
 <template>
   <div class="w-full flex flex-col">
     <!-- Top Header Section -->
-    <section class="w-full bg-[#f7f7f7] border-b border-[#eae3d9]/60">
+    <section class="w-full bg-[#fff7e8] border-b border-[#eae3d9]/60">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] py-12 sm:py-16 flex flex-col items-start gap-4">
         <span class="bg-[#fff7e8] text-[#3e2723] text-[12px] font-semibold uppercase tracking-wide px-3.5 py-1.5 rounded-full">
           GALERI EVENT

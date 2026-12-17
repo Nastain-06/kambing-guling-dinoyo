@@ -11,6 +11,12 @@ import imgChefOutdoor from '../assets/figma/gallery-chef-outdoor.png'
 
 const { visiblePackages, visibleGallery, visibleTestimonials } = useSiteStore()
 
+const highlights = [
+  { icon: '🔥', title: 'Dipanggang di lokasi', desc: 'Bara api langsung, tetap hangat saat disajikan' },
+  { icon: '✅', title: 'Halal & fresh', desc: 'Kambing pilihan, disembelih sesuai syariat' },
+  { icon: '🍽️', title: '30–120 porsi', desc: 'Paket keluarga sampai acara perusahaan' },
+]
+
 const homeGallery = computed(() =>
   visibleGallery.value.slice(0, 3).map((item) => ({
     ...item,
@@ -35,11 +41,24 @@ const homeGallery = computed(() =>
       image-alt="Kambing guling utuh dipanggang di atas bara api"
     />
 
+    <!-- Pita keunggulan (aksen hangat) -->
+    <section class="w-full bg-[#3e2723] text-white">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] py-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div v-for="h in highlights" :key="h.title" class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-full bg-[#d4a843] text-[#3e2723] flex items-center justify-center text-[20px] shrink-0" aria-hidden="true">{{ h.icon }}</span>
+          <div>
+            <p class="text-[15px] font-semibold text-[#f5d58a]">{{ h.title }}</p>
+            <p class="text-[13px] text-white/75">{{ h.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Menu & Paket -->
-    <section class="w-full bg-white border-t border-[#eae3d9]/60">
+    <section class="w-full bg-white">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] py-14 sm:py-16 lg:py-[72px] flex flex-col gap-10">
         <div class="flex flex-col gap-3 max-w-[700px]">
-          <span class="text-[12px] font-bold uppercase tracking-wider text-[#25d366]">
+          <span class="text-[12px] font-bold uppercase tracking-wider text-[#a05a2c]">
             MENU &amp; PAKET
           </span>
           <h2 class="font-heading font-bold text-[#3e2723] text-[32px] sm:text-[40px] leading-[1.15]">
@@ -62,7 +81,7 @@ const homeGallery = computed(() =>
     </section>
 
     <!-- Tentang Kami -->
-    <section class="w-full bg-[#f7f7f7]">
+    <section class="w-full bg-[#fff7e8]">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] py-14 sm:py-16 lg:py-[72px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-6 w-full">
           <div class="w-full aspect-[16/11] rounded-[24px] overflow-hidden shadow-md bg-[#1f1310]">
@@ -116,7 +135,7 @@ const homeGallery = computed(() =>
     <section class="w-full bg-white">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] py-14 sm:py-16 lg:py-[72px] flex flex-col gap-10">
         <div class="flex flex-col gap-3 max-w-[700px]">
-          <span class="text-[12px] font-bold uppercase tracking-wider text-[#25d366]">
+          <span class="text-[12px] font-bold uppercase tracking-wider text-[#a05a2c]">
             GALERI EVENT
           </span>
           <h2 class="font-heading font-bold text-[#3e2723] text-[32px] sm:text-[40px] leading-[1.15]">
@@ -141,10 +160,10 @@ const homeGallery = computed(() =>
     </section>
 
     <!-- Testimoni -->
-    <section class="w-full bg-[#f7f7f7]">
+    <section class="w-full bg-[#fff7e8]">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-[80px] py-14 sm:py-16 lg:py-[72px] flex flex-col gap-10">
         <div class="flex flex-col gap-3 max-w-[700px]">
-          <span class="text-[12px] font-bold uppercase tracking-wider text-[#25d366]">
+          <span class="text-[12px] font-bold uppercase tracking-wider text-[#a05a2c]">
             TESTIMONI
           </span>
           <h2 class="font-heading font-bold text-[#3e2723] text-[32px] sm:text-[40px] leading-[1.15]">

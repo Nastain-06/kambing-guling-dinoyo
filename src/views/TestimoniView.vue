@@ -64,7 +64,7 @@ const reviewSteps = [
         <!-- Example Reviews Subheading + Cards -->
         <div class="flex flex-col gap-6">
           <div class="flex flex-col gap-2">
-            <span class="text-[12px] font-bold uppercase tracking-wider text-[#25d366]">
+            <span class="text-[12px] font-bold uppercase tracking-wider text-[#a05a2c]">
               CONTOH TAMPILAN ULASAN
             </span>
             <h3 class="font-heading font-bold text-[#3e2723] text-[26px] sm:text-[32px] leading-[1.2]">

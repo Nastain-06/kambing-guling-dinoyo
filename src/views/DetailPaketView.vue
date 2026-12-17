@@ -1,7 +1,7 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useSiteStore } from '../composables/useSiteStore'
+import { useSiteStore, parsePrice, formatRupiah } from '../composables/useSiteStore'
 import GoldCtaBanner from '../components/GoldCtaBanner.vue'
 import iconCheck from '../assets/figma/icon-check.svg'
 import iconWhatsapp from '../assets/figma/icon-whatsapp.png'
@@ -11,6 +11,23 @@ const router = useRouter()
 const { getPackageBySlug, buildWhatsAppUrl } = useSiteStore()
 
 const pkg = computed(() => getPackageBySlug(route.params.slug))
+const qty = ref(1)
+const unitPrice = computed(() => parsePrice(pkg.value.priceText))
+const total = computed(() => unitPrice.value * qty.value)
+
+watch(() => route.params.slug, () => { qty.value = 1 })
+
+function changeQty(delta) {
+  qty.value = Math.min(20, Math.max(1, qty.value + delta))
+}
+
+function goOrder() {
+  router.push({
+    path: '/kontak',
+    query: { paket: pkg.value.slug, jumlah: String(qty.value) },
+    hash: '#form-konsultasi',
+  })
+}
 
 const prepChecklist = [
   'Jenis acara dan tanggal pelaksanaan',
@@ -82,12 +99,38 @@ function handleConsultPackage() {
             {{ pkg.description }}
           </p>
 
-          <div class="pt-1 flex flex-col gap-1.5">
-            <h2 class="font-heading font-bold text-[#3e2723] text-[24px] sm:text-[26px]">
-              {{ pkg.priceText || 'Hubungi untuk penawaran' }}
-            </h2>
-            <p class="text-[14px] text-[#666666] leading-[1.6]">
-              Menu, porsi, dan kebutuhan logistik disesuaikan melalui konsultasi dengan tim kami.
+          <div class="w-full bg-[#fff7e8] border border-[#eae3d9] rounded-[18px] p-5 flex flex-col gap-4">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p class="text-[12px] text-[#828282] font-medium">Harga per paket</p>
+                <p class="text-[26px] sm:text-[28px] font-bold text-[#a05a2c] leading-tight">
+                  {{ pkg.priceText || 'Hubungi untuk penawaran' }}
+                </p>
+                <p class="text-[12px] text-[#77716c]">{{ pkg.portions }}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" aria-label="Kurangi jumlah paket" @click="changeQty(-1)" class="w-10 h-10 rounded-[10px] bg-white border border-[#eae3d9] text-[#3e2723] font-bold hover:bg-[#f2e6d8] cursor-pointer">−</button>
+                <span class="w-8 text-center text-[16px] font-semibold text-[#3e2723]" aria-live="polite">{{ qty }}</span>
+                <button type="button" aria-label="Tambah jumlah paket" @click="changeQty(1)" class="w-10 h-10 rounded-[10px] bg-white border border-[#eae3d9] text-[#3e2723] font-bold hover:bg-[#f2e6d8] cursor-pointer">+</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#eae3d9]">
+              <div>
+                <p class="text-[12px] text-[#828282]">Total estimasi ({{ qty }} paket)</p>
+                <p class="text-[20px] font-bold text-[#3e2723]">
+                  {{ unitPrice ? formatRupiah(total) : 'Hubungi kami' }}
+                </p>
+              </div>
+              <button
+                type="button"
+                @click="goOrder"
+                class="bg-[#3e2723] hover:bg-[#a05a2c] transition-colors text-white text-[14px] font-semibold px-5 py-3 rounded-[12px] cursor-pointer"
+              >
+                Pesan Paket Ini →
+              </button>
+            </div>
+            <p class="text-[12px] text-[#77716c] leading-[1.5]">
+              Harga contoh untuk keperluan desain. Menu, porsi, dan logistik tetap dikonfirmasi saat konsultasi.
             </p>
           </div>
 
