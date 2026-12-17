@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-brand: "Boldonse", "Inter", sans-serif;
+  --font-mono: "Roboto Mono", monospace;
+
+  --color-espresso: #3e2723;
+  --color-espresso-light: #513630;
+  --color-wa: #25d366;
+  --color-wa-dark: #167841;
+  --color-wa-soft: #eaf9ef;
+  --color-gold: #d4a843;
+  --color-gold-dark: #a67e24;
+  --color-terracotta: #a05a2c;
+  --color-danger: #aa4439;
+  --color-cream: #fff7e8;
+  --color-sand: #f2e6d8;
+  --color-border-warm: #eae3d9;
+  --color-border-muted: #d9d0c7;
+  --color-stone-warm: #77716c;
+  --color-surface-soft: #f7f7f7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #333333;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-serif);
+  }
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+}
+
+.font-heading {
+  font-family: var(--font-serif);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+}
+
+select.custom-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
+}
+
+select.custom-select::-ms-expand {
+  display: none;
+}
